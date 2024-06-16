@@ -3,7 +3,7 @@ Thank you for visiting my project. Please see the other pages in the wiki to rev
 [Preliminary Insights](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Project-Insights)
 [Hardware Spec](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Hardware-Spec)
 [Stages and Timeline](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Stages-and-Timeline)
-[Long-Term Roadmap](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Long-Term-Roadmap)
+[Long-Term Roadmap](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Long%E2%80%90Term-Roadmap)
 
 # Conceptions and Why the Mu.
 In today's world, there are screens aplenty. They are everywhere, replacing paper, posters, and whiteboards with displays. Lest our homes, but many workplaces and even schools have external monitors for use with laptops. Boardrooms are equipped with big screen TVs or projectors, not to forget everyone has a fairly good screen in their pocket. So, why do I need to carry another screen, with my laptop, when I just need the familiar desktop environment of Windows, Linux, or MacOS? iOS and Android alternatives just aren't the same, and while the world tries to create the perfect finger-friendly workspace; Windows, MacOS, and Linux still dominate for getting most tasks done.
