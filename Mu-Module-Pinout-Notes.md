@@ -35,10 +35,16 @@ GPP_F15 | Not Assigned | 120
 GPP_F14 | Not Assigned | 122
 GPP_F13 | Not Assigned | 124
 GPP_F12 | Not Assigned | 126
-SIO_UART_TX | | 10
-SIO_UART_RX | | 12
-SOC_UART2_TXD | | 138
-SOC_UART2_TXD | | 140
+
+### Communication
+SIO_UART_TX | SuperIO UART transmitter | 10
+SIO_UART_RX | SuperIO UART receiver | 12
+SOC_UART0_RXD | SoC UART0 receiver (output) | 137
+SOC_UART0_TXD | SoC UART0 transmitter (output) | 139
+SOC_UART1_RXD | SoC UART0 receiver (output) | 141
+SOC_UART2_TXD | SoC UART0 transmitter (output) | 143
+SOC_UART2_TXD | SoC UART0 transmitter (output) | 138
+SOC_UART2_RXD | SoC UART0 receiver (output)  | 140
 I2C5_SCL | | 142
 I2C5_SDA | | 144
 I2C4_SCL | | 146
