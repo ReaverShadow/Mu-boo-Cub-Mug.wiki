@@ -1,0 +1,23 @@
+## Stages
+1) Investigate, Research, Planning
+a) Research and discuss with LattePanda Team passing battery status to OS Level.
+b) Getting Thunderbolt chip Reference Manual from Intel
+c) finalize alpha components (look to see if i can find a damaged/broken Thunderbolt PCIe expansion card with same chip for circuit reference. Options: Gigabyte GC-TITAN RIDGE 2.0, ASRock Thunderbolt 4 AIC, ASUS ThunderboltEX 4 )
+d) purchase battery related components, USB-PD IC, as well as WiFi card. 
+2) use included carrier board to get familar with BIOS and do some baseline performance testing, possibly seeing stability ith undervolting.
+> Installing Windows natively
+> > Create some baseline data point with typical benchmarks used in reviews.  
+> Setup VM host, Proxmox, and install openWRT guest OS, and install Windows Guest OS
+> > Create second set of bench data points.
+> > 
+3) Using carrier, prototype battery pack, and get it to pass through to Windows.
+4) Macro testing PCB Design v0.1, ordering.
+5) 
+6) Enclosure Design and printing. 
+
+## Timeline
+Stage 1 Completion June 30
+Stage 2 completion July 5
+Stage 3 completion July 14
+Stage 4 completion Augest 11
+Completion End of Sept 2024
