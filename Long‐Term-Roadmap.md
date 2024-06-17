@@ -23,22 +23,40 @@ Update 14-06-24: Post Mu-boo V1.
 
 ### V-Alpha
 Adding a MXM Slot to Mu-boo. 
+
+**Design Direction and preliminary spec**
+The Mu-boo project is heavily focused on, not only portability, but expandability via USB4.0 protocol(as well as easy I2C and UART access). In continuing with that direction, the V-Alpha1 will relocate the NVMe to an a USB4.0-to-PCIe Bridge, connected to the USB4.0 Host Controller, and leverage the improved resource allocation aspect of the protocol. 
+
+* 1x M.2 E-Key 2230 for WLAN (x1 electrically, PCIe xTRL#2, HSIO6)
+* 1x MXM slot, (x4 electrically, PCIe xTRL#1, HSIO0-3)
+* 1x USB4.0 Host Controller (x4 electrically, PCIe xTRL#3)
+* -> 1x USB4.0 to PCIe Bridge 
+* -> 1x M.2 M-Key 2230 for NVMe SSD
+> Ideally, the host controller would have 3 or 4 ports, but with 1/3 of an hour search,  I can't seem to find a source of the other 3 possible IC (VL830, ASM4242, RTS5930). Therefore, a second USB-C/PD port @ 2.0 speeds, may be necessary. 
+
 > note: https://www.x-vsion.com/ , as potential source of MXM cards.
 
 ***
 
 ### V-Beta
-Battery-powered Cluster.
+Battery-powered Cluster, or etc.
+> Note: This would be my first folly into cluster computing, and as such would be experimental. This might seems like a goofy design
+
+**Design Direction and preliminary spec**
+The key goal of Mu-boo is battery powered portability, but from the expandability aspect this will be a twist. 
 
 ***
 
-### V-Delta 
+### V-Delta
 A Mu-sized portable PC/Server with Lattepanda Mu(s?) carrier board and configurable Case/Enclosure designed for Low-profile PCIe card, or carry-able Full Size PCIe card with integrated separate 12V power connection.
+* 
 > Note 1: Initial iteration of expansion enclosure would not be battery powered.
 > Note 2: I suspect any GPU that has a TDP greater then 200W will be bottlenecked by N100 system, but there are other reasons you may need a full size card slot.
 
 
-**Design details**
+**Design Direction and preliminary spec**
+
+The V-Delta, draws together aspect of the V-Alpha and V-Beta. It's design is aimed at applications and possible projects, where a PCIe card is a better or only option. The V-Delta variant provided users and creators this flexility, in a portable or carriable design. 
 
 Base Core Enclosure
 * Enclosure will consist of two parts. Base Core for low-profile GFX, which is more portable, or, Expanded yet carry-able design.
@@ -48,12 +66,11 @@ Base Core Enclosure
 * 1x M.2 E Key for WLAN (x1 electrically)
 > For reference: WiFi 6 paper max bandwidth is 9.6 Gbps, but practical is 1-2Gbps. WiFI 7 is paper bandwidth 46 Gbps, 5-10Gbps Practical. This is likely based on # of links aswell.)
 * 1x USB4 Host Controller (Preliminarily Intel JHL8540, ideally ASM4242m which has more DFP)
-* Update: Further investigation on this has revealed I can't seem to find a source of the 3 available possible IC (VL830, ASM4242, RTS5930).
 * -> USB4.0 to PCIe bridge chip, for M.2 M Key 2280 (Perhaps JHL8440)
-* -> USB4 port, both PD and video out (two different locations on enclosure, for different orientations)
-> Reasoning: USB4.0 improved resource allocation capability. In addition to same reasons as for Mu-boo original, and allows for greater flexility of other projects. Ex. a project needs an additional PCIe slot (like AI co-processor), ethernet port, two screens and two USB 3.0 ports. ONLY USB 4.0 can get anywhere near accommodating that.
- 
-* The Physical design will be unique, not your typical retangular design. Emphasis will be aiming for portablity, but will try to include:
+* -> USB4 port, both PD and video out
+> As with the V-Alpha the Intel USB4.0 Solution is onl option, an additional Type-C for PD will be included, for two different locations on enclosure, for different orientations.
+
+* The Physical design will be unique, not your typical rectangular design. Emphasis will be aiming for portablity, but will try to include:
 * -> 1x USB2.0 Type-A
 * -> 1x USB2.0 Type-C
 * -> 1x HDMI output
