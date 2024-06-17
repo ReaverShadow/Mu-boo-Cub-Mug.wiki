@@ -20,8 +20,9 @@ Note2: unleashing will likely cause fan to be high
 Note3: PL2 numbers will need to be determined based on testing draw/thermals.
 
 #### Ports
-* 2x USB-C, both will be charging capable. 
-> This is the current plan. Since there are many USB-A devices out there, I am/have considered adding one USB2.0 Type-A port, if PCB and physicals space will allow. 
+* 2x USB 4.0 Type-C
+* 2x USB 3.2 Gen2 Type-C
+* 1x USB 2.0 Type-A (no promises, based on available PCB and mechanical space.)
 #### Storage
 * M.2 2230 NVMe SSD via HSIO2/3 (PCIe 3.0 x1, 1.97 GB/s, half the USB4 transfer rate as limited by the system )
 > * Ideally PCIe x4 (HSIO0-3)
