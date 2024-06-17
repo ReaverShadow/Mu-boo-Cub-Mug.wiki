@@ -1,8 +1,11 @@
 Thank you for visiting my project. Please see the other pages in the wiki to review my preliminary planning, which includes hardware spec, known challenges, design choices, estimated timeline, long term roadmap with variant ideas.
 
 [Preliminary Insights](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Project-Insights)
+
 [Hardware Spec](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Hardware-Spec)
+
 [Stages and Timeline](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Stages-and-Timeline)
+
 [Long-Term Roadmap](https://github.com/ReaverShadow/Mu-boo-Cub-Mug/wiki/Long%E2%80%90Term-Roadmap)
 
 # Conceptions and Why the Mu.
