@@ -20,7 +20,7 @@ Note2: unleashing will likely cause fan to be high
 Note3: PL2 numbers will need to be determined based on testing draw/thermals.
 
 #### Ports
-* 2x USB 4.0 Type-C
+* ~~2x USB 4.0 Type-C~~ OCuLink (Fall-back, due to limited availability of datasheets/chips to greater public, and possible BIOS integration needed)
 * 2x USB 3.2 Gen2 Type-C
 * 1x USB 2.0 Type-A (no promises, based on available PCB and mechanical space.)
 #### Storage
@@ -40,7 +40,7 @@ Note3: PL2 numbers will need to be determined based on testing draw/thermals.
 #### Main Battery (Based on N100 mini-pc review 22W while running The Witcher 3)
 * 4 x Standard 18650 Li-Ion cells, range for 2Ah to 3.5Ah. 
 > * If 4x Li-po (nominal 14V4), at approx 22W x 2.5Hours = 55Wh. Avg V = ( peak + discharged )/2 = ( 16V8 + 12V )/2 = 14V4. mAh = ( Energy (Wh) x 1000 )/ nominal V = 3819mAh. Add 1.2 efficiency losses, reliability and battery longevity = 3819mAh * 1.2 = approx 4500mAh.
-- Battery Management IC, TBD, based on communication with community and possible LattePanda
+- ~~Battery Management IC, TBD, based on communication with community and possible LattePanda~~ 
 #### Power
 * USB-PD IC
 * Buck converter. Aim for as self contained as possible, perhaps a module for V1. (Specially choose 14V8 nominal battery as to avoid using Boost, which are less efficient.) 
