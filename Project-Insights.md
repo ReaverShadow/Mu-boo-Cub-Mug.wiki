@@ -1,5 +1,5 @@
 ## Priorities
-#### Priority 1: Battery 
+#### Priority 1: Battery (updated needed, ACPI option not viable)
 * Based on Mu web info, TDP is between 6W to 35W. Let's preliminarily plan out 3 power modes, 6W, 18W, 35W.
 > testing to verify this will be needed, as review of N100 mini-pc showed idle of 9W and workload of 22W.
 * Aim is for the approx. 2.5 hours of use @ 22W = 55Wh.  4 x Standard 18650 Li-Ion cells to start, aim for 3Ah per cell.
@@ -29,7 +29,7 @@
 
 ## Cahllenges
 #### Challenge: Possible Requests and Discussions with LattePanda BIOS Team
-1) (Update is needed) In order for OS to have battery info/status, does it need to be passed through BIOS, and can they provide bios with that capabiltiy. 
+1) (Update is needed, not a viable option) ~~In order for OS to have battery info/status, does it need to be passed through BIOS, and can they provide bios with that capabiltiy.~~ 
 2) Request for binding HSIO0-3, as a PCIe3.0 x4, as well as HSIO8-11 for two seperate PCIe3.0 x4 connections. additionally, having HSIO6 for PCIe3.0 x1. (This could be planned by Lattepanda with coming soon PCIe BIOS branch)
 3) Discuss and request BIOS detecting, when the unit is connected to external power or running on battery, either using a GPIO or via USB-PD IC messaging.
 > Additionally, and ideally have the BIOS detect when a GPIO is pulled low, to have PL1/PL2 change between two sets of value at any time. Alternatively, if that's not possible, the BIOS will set the PL1/PL2 level based on the GPIO state at boot.
@@ -51,7 +51,9 @@ Unfortunately, a small hiccup would be if you connect a quest wireless to the Mu
 This is where another potential issue crops up. limited resources of core and ram. you basically have 3 OS (proxmox, openWRT and indows) running similtaneously. Ideally, I would like to investigate and try to solve these issues and "hiccups" on Windows, without having to use virtualization. but this would likely take more time, and I would assign it as a V1.1 task. 
 
 ## Choices
-#### Choice: Reason I choose USB 4 over OCuLink, considering gaming is a pillar of need. (This maybe more to reassure myself).
+#### Choice: ~~Reason I choose USB 4 over OCuLink, considering gaming is a pillar of need. (This maybe more to reassure myself).~~ (At the current time, this is indoubt, will investigate further, but it's likelyy will be failing back to OCuLink.)
+
+** Will keep section before as I still believe USB4.0 would be better.**
 Without a doubt, as showing in multiple reviews and analysis (i'll link any i find below), OCuLink wins in the eGPU department. BUT... this is not soley developed around gaming/eGPU. The top goals of the project is around portability, not absolute, but reasonable, in terms of size, weight, duration.
 
 1st factor to consider is, where will System bottleneck(s) be? The N100 is an e-core only chip, and on average, it's CPU tests are around 1/2 performance of other CPU of the same year/generation. Frame per second (FPS) is typically CPU dependent (and the link speed between it with GPU), whereas resolution is more GPU dependent. Not to mention the limit of 8GB of RAM. Next, according to the N100 public documents, the max PCIe link speed is x4 (I will reach out to Lattepanda to see if they can verify that PCIe controller 1 and PCIe controller 3 CANNOT be bonded to form a x8 slot). As shown below, on paper, this puts USB4 and OCuLink at the same badnwidth. But, and Unfortunately, the USB protocol will also introduce overhead into the system, further limiting FPS, So you might say, "Well Reaver, all the more reaosn to use OCuLink". Let's see a Side-by-side:
@@ -85,73 +87,7 @@ Ideally, I would incorpoate both USB4 and OCuLink. Hell, i even thought of using
 
 Note: a note that could affect performance, in addition to protocol overhead, is error correction techniques, which might be more effective for PCIe, especially at these bit rates. But that's another topic for another investigation.
 
-# Preliminary Hardware Specification
-#### Mechanical
-* SO-DIMM socket
-* Screw stand-offs + screws
-* USB-C connectors
-#### Pinout
-If PCB layout allows I would like to have have GPIOs, UART and an unused I2C bus accessible via removable compartment on the enclosure.
-#### LEDs
-* Power on
-#### Buttons
-* Power tact switch
-* Performance mode tact switch
-
-CPU PL1 limits
-Performance Mode | Battery | USB-PD (12V/3A) | USB-PD (12V/5A)
---- | --- | --- | ---
-Default | 6W | 22W | 35W
-Unleashed | 22W | 30W | TBD
-Note1: headroom for board power draw needs to be considered. preliminary estimating 10W
-Note2: unleashing will likely cause fan to be high
-Note3: PL2 numbers will need to be determined based on testing draw/thermals.
-
-#### Ports
-* 2x USB-C, both will be charging capable. 
-> This is the current plan. Since there are many USB-A devicces out there, I am/have considered adding one USB2.0 Type-A port, if PCB and phsysical space will allow. 
-#### Storage
-* M.2 2230 NVMe SSD via HSIO2/3 (PCIe 3.0 x1, 1.97 GB/s, half the USB4 transfer rate as limited by the system )
-> * Ideally PCIe x4 (HSIO0-3)
-> > * Hoping either PCIe BIOS (coming soon), or can discuss with Lattepanda BIOS team, if HSIO0/1 can be grouped with HSIO2/3 to form a PCIe 3.0x4 port. (Since all the lanes belong to the same controller, i'm hopeful.)
-> > * If stuck with only a PCIe x2 port, an NVMe at x2 will still 4 times faster then SATA3 SSD, even if it's limited to it's full speed. 
-#### Connectivity
-* USB 4 Controller Intel JHL8540 Maple Ridge via HSIO 8-11 (PCIe 3.0 x4)
-> * ASM4242 is an alternative, but doesn't seem avaiable
-> * fall-back OCuLink
-* M.2 E Key 2230 WLAN network card via HSIO6 (PCIe 3.0 x1, 0.985 GB/s)
-> * Intel® Wi-Fi 6E AX210
-> > * There is a history of issues with Virtual Desktop when using Windows and Intel WiFi cards in AP mode. May need to use Broadcomm chipset.
-> * having WiFi module soldered directly onto board would be better for space saving, but adds more complication to design. Would consider in a final build. 
-> * Investigate if can use TCP (Technology Computer Port)
-#### Main Battery (Based on N100 mini-pc review 22W while running The Witcher 3)
-* 4 x Standard 18650 Li-Ion cells, range for 2Ah to 3.5Ah. 
-> * If 4x Li-po (nominal 14V4), at approx 22W x 2.5Hours = 55Wh. Avg V = ( peak + discharged )/2 = ( 16V8 + 12V )/2 = 14V4. mAh = ( Energy (Wh) x 1000 )/ nominal V = 3819mAh. Add 1.2 efficeny losses, relaiabity and battery longetivity = 3819mAh * 1.2 = approx 4500mAh.
-- Battery Management IC, TBD, based on communication with community and possible LattePanda
-#### Power
-* USB-PD IC
-* Buck converter. Aim for as self contained as possible, perhaps a module for V1. (Specially choose 14V8 nomial battery as to avoid using Boost, which are less efficent.) 
-#### RTC
-* battery socket (CR1220 3V)
-#### protection
-* Reverse Current and surge/over voltage protection
-
-## Stages
-1) Investigate, Research, Planning
-a) Research and discuss with LattePanda Team passing battery status to OS Level.
-b) Getting Thunderbolt chip Reference Manual from Intel
-c) finalize alpha components (look to see if i can find a damaged/broken Thunderbolt PCIe expansion card with same chip for circuit reference. Options:Gigabyte GC-TITAN RIDGE 2.0, ASRock Thunderbolt 4 AIC, ASUS ThunderboltEX 4 )
-d) purchase battery related components, USB-PD IC, as well as WiFi card. 
-2) use included carrier board to get familar with BIOS and do some baseline performance testing, possibly seeing stability ith undervolting.
-> Installing Windows natively
-> > Create some baseline data point with typical benchmarks used in reviews.  
-> Setup VM host, Proxmox, and install openWRT guest OS, and install Windows Guest OS
-> > Create second set of bench data points.
-> > 
-3) Using carrier, prototype battery pack, and get it to pass through to Windows.
-4) Macro testing PCB Design v0.1, ordering.
-5) 
-6) Enclosure Design and printing.
+** Recap: At the current time, It seems due to limited documentation and supply to the greater public, as well as possibly needing integration with BIOS, USB 4.0 is not a viable option. As such, i will default back to OCuLink**
 
 
 
