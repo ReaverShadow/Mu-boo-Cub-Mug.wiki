@@ -28,7 +28,7 @@ Using this as a template, I  will port it over to another Cortex-M based MCU, an
 
 Preliminary Enclosure bounds:  4 x 21mm battery width (single row, side-by-side, all 4 cells) + 2 x 1mm enclosure wall thickness + 2 x 1mm wiggle = 88mm wide. 
 
-## Challenges
+## Challenges (WIP)
 **Challenge 1: Arduino to other Cortex-M MCU coding**
 
 **Challenge 1: High speed traces**
@@ -51,7 +51,7 @@ Unfortunately, a small hiccup would be if you connect a quest wireless to the Mu
 
 This is where another potential issue crops up. limited resources of core and ram. you basically have 3 OS (proxmox, openWRT and indows) running similtaneously. Ideally, I would like to investigate and try to solve these issues and "hiccups" on Windows, without having to use virtualization. but this would likely take more time, and I would assign it as a V1.1 task. 
 
-## Choices
+## Choices (WIP)
 **This section will be updated the closer i get to completing Stage 1, as well as updated throughout the project.**
 
 **Choice 1:** ~~Reason for USB 4 over OCuLink, considering gaming a considerable usage case.~~
