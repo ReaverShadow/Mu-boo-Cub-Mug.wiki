@@ -31,10 +31,13 @@ Performance Mode | Battery | USB-PD (12V/3A) | USB-PD (12V/5A)
 --- | --- | --- | ---
 Default | 6W | 22W | 35W
 Unleashed | 22W | 30W | TBD
-Note1: headroom for board power draw needs to be considered. preliminary estimating 10W
-Note2: unleashing will likely cause fan to be high
-Note3: PL2 numbers will need to be determined based on testing draw/thermals.
+> Note 1: Headroom for board power draw needs to be considered. preliminary estimating 10W.
 
+> Note 2: Unleashing will likely cause fan to be high.
+
+> Note 3: PL2 numbers will need to be determined based on testing draw/thermals.
+
+> Note 4: According to official documentation, Lattepanda Mu/N100 has a TDP between 6-10W. testing would be needed to get a basis. Some reviews of N100 mini-pc, showed idle of 9W and workload of 22W.
 ***
 
 
