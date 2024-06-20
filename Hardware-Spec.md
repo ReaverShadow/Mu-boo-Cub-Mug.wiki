@@ -1,4 +1,4 @@
-## Eletro-Mechanical
+## Eletro-Mechanical (WIP)
 
 **Mechanical**
 * SO-DIMM socket
@@ -41,7 +41,7 @@ Unleashed | 22W | 30W | TBD
 ***
 
 
-## Electrical 
+## Electrical (WIP)
 **LEDs**
 * Power on
 
