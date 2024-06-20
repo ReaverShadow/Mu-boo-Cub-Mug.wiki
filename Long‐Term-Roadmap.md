@@ -1,11 +1,11 @@
-## Roadmap (WIP)
+## Roadmap (TBD)
 Update 14-06-24: Post Mu-boo V1.
 * Doing some preliminary mechanical layout and concept ~~sketches~~ doodles, I came up with a design concept, V-Delta varient. It's not pocketable, but i believe has a lot of potential for many, and i'm really excited about. As it's not pocketable, the design might allow more volume in the enclosure. This leads me to wonder if a expandable cluster design would improve performance. Thus, i will do some initial investigation into this, possibly doing the V-Beta post. 
 
 Update 19-06-24: USB 4.0 problem.
 * I spend a good amount of time thinking, discussion, reviewing/comparing USB 4.0 and OCuLink. I still very much believe for this project, USB 4.0 is the better route. Also, it is my view that the USB-C connector is more robust/test, and hot plugging is important, which OCuLink doesn't have. Unfortunately, it's looking like getting the IC's yet alone documetnation, may not be possible at the current time, unless it was being done by a large organization. As such, depending on when the varients will be done, they will all need to be reviewed and likely updated for alternative to USB 4.0. 
 
-## Variants (WIP)
+## Variants (TBD)
 ### Mu-boo V2
 
 **Improvements:**
