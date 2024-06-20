@@ -1,4 +1,4 @@
-## Stages
+## Stages (WIP)
 1. **Investigate, Research, Planning**
 * Research and discuss with LattePanda Team passing battery status to OS Level.
 * Getting Thunderbolt chip Reference Manual from Intel
@@ -20,7 +20,7 @@
 8. Testing, and possibly second beta spin
 
 
-## Timeline
+## Timeline (WIP)
 * Stage 1 Completion June 30
 * Stage 2 completion July 5
 * Stage 3 completion July 14
